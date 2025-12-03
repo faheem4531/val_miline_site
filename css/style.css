@@ -134,10 +134,11 @@ a:hover, a:focus {
   box-shadow: 0 2px 8px var(--shadow-light);
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: 1000;
   padding: var(--spacing-md) 0;
   width: 100%;
   box-sizing: border-box;
+  overflow: visible;
 }
 
 .header-inner {
@@ -148,6 +149,7 @@ a:hover, a:focus {
   position: relative;
   width: 100%;
   box-sizing: border-box;
+  overflow: visible;
 }
 
 .logo {
@@ -166,6 +168,8 @@ a:hover, a:focus {
 .main-nav {
   position: relative;
   width: auto;
+  overflow: visible;
+  z-index: 1001;
 }
 
 .nav-list {
@@ -791,9 +795,19 @@ blockquote cite {
   .container {
     padding: var(--spacing-sm) var(--spacing-md);
     max-width: 100%;
+    overflow-x: hidden;
   }
   
-  /* Navigation - Mobile - Drawer Menu */
+  /* Ensure header doesn't scroll - Mobile */
+  .site-header {
+    overflow: visible !important;
+  }
+  
+  .header-inner {
+    overflow: visible !important;
+  }
+  
+  /* Navigation - Mobile - Dropdown Menu */
   #mobile-nav-toggle,
   #mobile-nav-toggle-2,
   #mobile-nav-toggle-3 {
@@ -802,62 +816,64 @@ blockquote cite {
   
   .main-nav {
     position: relative;
+    width: auto;
   }
   
   .nav-list {
     display: none;
-    position: fixed;
-    top: 0;
-    right: -100%;
-    width: 80%;
-    max-width: 20rem;
-    height: 100vh;
+    position: absolute;
+    top: calc(100% + var(--spacing-xs));
+    right: 0;
+    width: auto;
+    min-width: 12rem;
+    max-width: calc(100vw - var(--spacing-md) * 2);
     background-color: var(--background-white);
     flex-direction: column;
-    padding: var(--spacing-xl) var(--spacing-lg);
-    box-shadow: -4px 0 24px var(--shadow-dark);
+    padding: var(--spacing-sm) 0;
+    box-shadow: 0 4px 12px var(--shadow-medium);
+    border-radius: var(--border-radius-sm);
     margin: 0;
     gap: 0;
     z-index: 1000;
-    transition: right 0.3s ease;
-    overflow-y: auto;
-    align-items: flex-start;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    overflow: visible;
+    align-items: stretch;
+    border: 1px solid var(--border-color);
   }
   
   .nav-list[style*="flex"],
   .nav-list[style*="display: flex"] {
-    right: 0;
+    display: flex !important;
+    opacity: 1;
+    transform: translateY(0);
   }
   
   .nav-list li {
     width: 100%;
     margin: 0;
+    min-width: 0;
   }
   
   .nav-list a {
     display: block;
-    padding: var(--spacing-md);
-    border-bottom: 1px solid var(--border-color);
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-bottom: none;
     width: 100%;
     text-align: left;
     border-radius: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  .nav-list a:hover,
+  .nav-list a:focus {
+    background-color: var(--background-light);
+    color: var(--primary-color);
   }
   
   .nav-list li:last-child a {
     border-bottom: none;
-  }
-  
-  /* Overlay for mobile menu - using body pseudo-element */
-  body.menu-open::before {
-    content: '';
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background-color: rgba(0, 0, 0, 0.5);
-    z-index: 999;
-    pointer-events: all;
   }
   
   /* Hero - Mobile */
@@ -954,24 +970,6 @@ blockquote cite {
     padding: var(--spacing-lg) 0;
   }
   
-  /* Prevent body scroll when menu is open */
-  body.menu-open {
-    overflow: hidden;
-  }
-}
-
-/* Tablet specific adjustments */
-@media (min-width: 601px) and (max-width: 900px) {
-  .map iframe {
-    height: 22rem;
-    width: 100%;
-    max-width: 100%;
-  }
-  
-  /* Prevent body scroll when menu is open */
-  body.menu-open {
-    overflow: hidden;
-  }
 }
 
 /* Tablet styles - Between 601px and 900px */
@@ -981,7 +979,7 @@ blockquote cite {
     max-width: 100%;
   }
   
-  /* Navigation - Tablet - Drawer Menu */
+  /* Navigation - Tablet - Dropdown Menu */
   #mobile-nav-toggle,
   #mobile-nav-toggle-2,
   #mobile-nav-toggle-3 {
@@ -990,62 +988,66 @@ blockquote cite {
   
   .main-nav {
     position: relative;
+    width: auto;
+    overflow: visible;
+    z-index: 1001;
   }
   
   .nav-list {
     display: none;
-    position: fixed;
-    top: 0;
-    right: -100%;
-    width: 70%;
-    max-width: 22rem;
-    height: 100vh;
+    position: absolute;
+    top: calc(100% + var(--spacing-xs));
+    right: 0;
+    width: auto;
+    min-width: 12rem;
+    max-width: calc(100vw - var(--spacing-md) * 2);
     background-color: var(--background-white);
     flex-direction: column;
-    padding: var(--spacing-xl) var(--spacing-lg);
-    box-shadow: -4px 0 24px var(--shadow-dark);
+    padding: var(--spacing-sm) 0;
+    box-shadow: 0 4px 12px var(--shadow-medium);
+    border-radius: var(--border-radius-sm);
     margin: 0;
     gap: 0;
-    z-index: 1000;
-    transition: right 0.3s ease;
-    overflow-y: auto;
-    align-items: flex-start;
+    z-index: 1002;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    overflow: visible;
+    align-items: stretch;
+    border: 1px solid var(--border-color);
   }
   
   .nav-list[style*="flex"],
   .nav-list[style*="display: flex"] {
-    right: 0;
+    display: flex !important;
+    opacity: 1;
+    transform: translateY(0);
   }
   
   .nav-list li {
     width: 100%;
     margin: 0;
+    min-width: 0;
   }
   
   .nav-list a {
     display: block;
-    padding: var(--spacing-md);
-    border-bottom: 1px solid var(--border-color);
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-bottom: none;
     width: 100%;
     text-align: left;
     border-radius: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  .nav-list a:hover,
+  .nav-list a:focus {
+    background-color: var(--background-light);
+    color: var(--primary-color);
   }
   
   .nav-list li:last-child a {
     border-bottom: none;
-  }
-  
-  /* Overlay for tablet menu - using body pseudo-element */
-  body.menu-open::before {
-    content: '';
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background-color: rgba(0, 0, 0, 0.5);
-    z-index: 999;
-    pointer-events: all;
   }
   
   /* Cards - Tablet */
