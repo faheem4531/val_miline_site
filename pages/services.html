@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Usluge - Val Miline</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <!-- Skip to main content link for accessibility -->
+  <a href="#main" class="skip-link">Preskoči na glavni sadržaj</a>
+  
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo">Val Miline</a>
+      <nav class="main-nav" role="navigation">
+        <button id="mobile-nav-toggle-2" aria-controls="main-menu-2" aria-expanded="false">Menu</button>
+        <ul id="main-menu-2" class="nav-list">
+          <li><a href="../index.html">Početna</a></li>
+          <li><a href="./services.html" aria-current="page">Usluge</a></li>
+          <li><a href="./contact.html">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container" role="main">
+    <h1>Usluge</h1>
+    <p>Odaberite kategoriju i dodajte usluge u košaricu ili pošaljite upit.</p>
+
+    <section class="category">
+      <h2>Masaže</h2>
+      <div class="cards">
+        <!-- Each service includes name, image, description and an interactive action (Add to cart) -->
+        <article class="card" data-service="Klasična masaža">
+          <img src="../img/massage1.png" alt="Relaksirajuća klasična masaža za cijelo tijelo u mirnoj atmosferi" />
+          <h3>Klasična masaža</h3>
+          <p class="card-price">350,00 kn</p>
+          <p>Opustite napete mišiće uz klasičnu masažu za cijelo tijelo. Tradicionalna tehnika masaže koja poboljšava cirkulaciju, smanjuje napetost i promiče opuštanje. Trajanje: 60 minuta.</p>
+          <div class="card-actions">
+            <button class="btn btn-primary add-to-cart">Dodaj u košaricu</button>
+            <button class="btn btn-secondary inquiry-btn">Pošalji upit</button>
+          </div>
+        </article>
+
+        <article class="card" data-service="Sportska masaža">
+          <img src="../img/massage2.png" alt="Sportska masaža za sportaše i aktivne osobe" />
+          <h3>Sportska masaža</h3>
+          <p class="card-price">400,00 kn</p>
+          <p>Tretman usmjeren na sportaše i aktivne klijente. Pomaže u oporavku mišića, sprječava ozljede i poboljšava performanse. Trajanje: 45-60 minuta.</p>
+          <div class="card-actions">
+            <button class="btn btn-primary add-to-cart">Dodaj u košaricu</button>
+            <button class="btn btn-secondary inquiry-btn">Pošalji upit</button>
+          </div>
+        </article>
+
+        <article class="card" data-service="Aromaterapija">
+          <img src="../img/massage3.png" alt="Aromaterapijska masaža s eteričnim uljima" />
+          <h3>Aromaterapija</h3>
+          <p class="card-price">380,00 kn</p>
+          <p>Relaksirajući tretman uz eterična ulja za potpuni mir. Kombinacija masaže i aromaterapije koja ublažava stres i promiče dobrobit. Trajanje: 50 minuta.</p>
+          <div class="card-actions">
+            <button class="btn btn-primary add-to-cart">Dodaj u košaricu</button>
+            <button class="btn btn-secondary inquiry-btn">Pošalji upit</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="category">
+      <h2>Wellness tretmani</h2>
+      <div class="cards">
+        <article class="card" data-service="Tretman lica">
+          <img src="../img/well1.png" alt="Profesionalni tretman lica s čišćenjem i maskom" />
+          <h3>Tretman lica</h3>
+          <p class="card-price">280,00 kn</p>
+          <p>Njega kože lica koja uključuje dubinsko čišćenje, masažu lica i regenerirajuću masku. Osvježava i revitalizira kožu. Trajanje: 40 minuta.</p>
+          <div class="card-actions">
+            <button class="btn btn-primary add-to-cart">Dodaj u košaricu</button>
+            <button class="btn btn-secondary inquiry-btn">Pošalji upit</button>
+          </div>
+        </article>
+
+        <article class="card" data-service="Aromatična kupka">
+          <img src="../img/well2.png" alt="Relaksirajuća aromatična kupka s prirodnim esencijama" />
+          <h3>Aromatična kupka</h3>
+          <p class="card-price">250,00 kn</p>
+          <p>Topla kupka s prirodnim esencijama za duboko opuštanje. Kombinacija vode, eteričnih ulja i mirisa za potpuni relaks. Trajanje: 30 minuta.</p>
+          <div class="card-actions">
+            <button class="btn btn-primary add-to-cart">Dodaj u košaricu</button>
+            <button class="btn btn-secondary inquiry-btn">Pošalji upit</button>
+          </div>
+        </article>
+
+        <article class="card" data-service="Refleksologija">
+          <img src="../img/well3.png" alt="Refleksološka masaža stopala za opuštanje i dobrobit" />
+          <h3>Refleksologija</h3>
+          <p class="card-price">300,00 kn</p>
+          <p>Stimulira refleksne točke stopala radi bolje cirkulacije i opuštanja. Drevna tehnika koja promiče ravnotežu cijelog tijela. Trajanje: 45 minuta.</p>
+          <div class="card-actions">
+            <button class="btn btn-primary add-to-cart">Dodaj u košaricu</button>
+            <button class="btn btn-secondary inquiry-btn">Pošalji upit</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="cart-section" aria-live="polite" aria-atomic="true">
+      <h2>Košarica</h2>
+      <p>Dodajte usluge u košaricu i upravljajte količinama. Možete ukloniti stavke ili isprazniti cijelu košaricu.</p>
+      <div id="cart" class="cart">Vaša košarica je prazna.</div>
+      <button id="checkout" class="btn btn-primary">Nastavi na plaćanje (simulirano)</button>
+    </section>
+
+    <p><a href="../index.html" class="link-rel">Vrati se na Početnu</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2025 Val Miline</p>
+    </div>
+  </footer>
+
+  <div id="inquiry-modal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="inquiry-title">
+    <div class="modal-content">
+      <h3 id="inquiry-title">Pošalji upit</h3>
+      <form id="inquiry-form">
+        <label for="inq-name">Ime</label>
+        <input id="inq-name" name="name" type="text" required />
+        <label for="inq-email">Email</label>
+        <input id="inq-email" name="email" type="email" required />
+        <label for="inq-msg">Poruka</label>
+        <textarea id="inq-msg" name="message" rows="4" required></textarea>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary">Pošalji</button>
+          <button type="button" id="inquiry-cancel" class="btn">Otkaži</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
